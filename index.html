@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  /* Telefonda tam ekran; bilgisayarda 9:16 oranini korur */
+  video {
+    height: 100dvh;
+    width: 100vw;
+    max-width: calc(100dvh * 9 / 16);
+    object-fit: cover;
+    background: #000;
+  }
+  .sound {
+    position: fixed;
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 22px;
+    line-height: 48px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .sound:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- video.mp4 dosyasini bu dosyayla ayni klasore koy -->
+  <video id="v" src="video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+</div>
+<button class="sound" id="snd" aria-label="Sesi aç">🔇</button>
+
+<script>
+  const v = document.getElementById('v');
+  const btn = document.getElementById('snd');
+
+  // Otomatik oynatma (sessiz) — tarayicilar sesli otomatik oynatmaya izin vermez
+  v.play().catch(() => {});
+
+  function toggleSound() {
+    v.muted = !v.muted;
+    btn.textContent = v.muted ? '🔇' : '🔊';
+    btn.setAttribute('aria-label', v.muted ? 'Sesi aç' : 'Sesi kapat');
+    if (v.paused) v.play().catch(() => {});
+  }
+
+  btn.addEventListener('click', e => { e.stopPropagation(); toggleSound(); });
+  // Ekrana dokununca sesi ac/kapat
+  document.querySelector('.stage').addEventListener('click', toggleSound);
+</script>
+</body>
+</html>
