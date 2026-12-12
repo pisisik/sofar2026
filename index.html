@@ -49,14 +49,18 @@
 </head>
 <body>
 <div class="stage">
-  <!-- video.mp4 dosyasini bu dosyayla ayni klasore koy -->
-  <video id="v" src="video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+  <video id="v" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
 </div>
 <button class="sound" id="snd" aria-label="Sesi aç">🔇</button>
 
 <script>
   const v = document.getElementById('v');
   const btn = document.getElementById('snd');
+
+  // Adres: .../?v=1  ->  videos/1.mp4   (veya .../?v=kampanya -> videos/kampanya.mp4)
+  const raw = new URLSearchParams(location.search).get('v') || 'default';
+  const name = raw.replace(/[^a-zA-Z0-9_-]/g, '');
+  v.src = 'videos/' + name + '.mp4';
 
   // Otomatik oynatma (sessiz) — tarayicilar sesli otomatik oynatmaya izin vermez
   v.play().catch(() => {});
